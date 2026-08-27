@@ -1,0 +1,39 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+// use prisma-next
+
+model Company {
+  id        String    @id @default(uuid())
+  // email     String    @unique
+  name      String    @default("Demouser")
+  balance   Float     @default(0.0)
+  // password  String
+  token     String
+  payments  Payment[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Payment {
+  id        String      @id @default(uuid())
+  name      String
+  amount    Float
+  interval  String
+  repeat    Boolean
+  startAt   DateTime
+  companyId String
+  company   Company @relation(fields: [companyId],references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
