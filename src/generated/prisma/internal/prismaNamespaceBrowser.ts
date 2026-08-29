@@ -73,6 +73,7 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 
 export const CompanyScalarFieldEnum = {
   id: 'id',
+  name: 'name',
   balance: 'balance',
   token: 'token',
   createdAt: 'createdAt',
@@ -87,6 +88,7 @@ export const PaymentScalarFieldEnum = {
   name: 'name',
   amount: 'amount',
   interval: 'interval',
+  type: 'type',
   repeat: 'repeat',
   startAt: 'startAt',
   companyId: 'companyId',

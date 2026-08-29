@@ -37,12 +37,26 @@ export async function GET(request: NextRequest) {
       let monthlyBurn = 0;
       company.payments.forEach((payment) => {
         const pStart = new Date(payment.startAt);
-        if (pStart <= targetDate || payment.repeat) {
-          monthlyBurn += payment.amount;
+        const amount = Number(payment.amount) || 0;
+
+        const isStarted = pStart <= targetDate;
+        const isSameMonthYear = 
+          pStart.getFullYear() === targetDate.getFullYear() && 
+          pStart.getMonth() === targetDate.getMonth();
+
+        // Condition: It's a repeating payment that has started, OR it's a one-time payment for this exact month
+        const appliesThisMonth = (payment.repeat && isStarted) || (!payment.repeat && isSameMonthYear);
+
+        if (appliesThisMonth) {
+          if (payment.type === "credit") {
+            monthlyBurn += amount;
+          } else {
+            monthlyBurn -= amount;
+          }
         }
       });
 
-      currentBalance -= monthlyBurn;
+      currentBalance += monthlyBurn;
       timelineData.push({
         date: monthLabel,
         cashBurn: Math.round(currentBalance * 100) / 100,

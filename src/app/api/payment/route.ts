@@ -27,7 +27,7 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { name, amount, interval, repeat, startAt, companyId } = body;
+    const { name, amount, interval, type, repeat, startAt, companyId } = body;
 
     if (!name || amount === undefined || !interval || repeat === undefined || !startAt || !companyId) {
       return NextResponse.json(
@@ -41,6 +41,7 @@ export async function POST(request: NextRequest) {
         name,
         amount,
         interval,
+        type,
         repeat,
         startAt: new Date(startAt),
         companyId,

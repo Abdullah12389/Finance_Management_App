@@ -9,6 +9,7 @@ interface PaymentFormProps {
     id: string;
     name: string;
     amount: number;
+    type: string;
     interval: string;
     repeat: boolean;
     startAt: string;
@@ -21,6 +22,7 @@ export default function PaymentForm({ companyId, paymentToEdit, onClose, onSaved
   const [name, setName] = useState("");
   const [amount, setAmount] = useState<number>(0);
   const [interval, setInterval] = useState("monthly");
+  const [type, setType] = useState("debit");
   const [repeat, setRepeat] = useState(true);
   const [startAt, setStartAt] = useState("");
   const [loading, setLoading] = useState(false);
@@ -31,6 +33,7 @@ export default function PaymentForm({ companyId, paymentToEdit, onClose, onSaved
       setAmount(paymentToEdit.amount);
       setInterval(paymentToEdit.interval);
       setRepeat(paymentToEdit.repeat);
+      setType(paymentToEdit.type)
       setStartAt(paymentToEdit.startAt.split("T")[0]); // format date for input
     }
   }, [paymentToEdit]);
@@ -44,6 +47,7 @@ export default function PaymentForm({ companyId, paymentToEdit, onClose, onSaved
           name,
           amount,
           interval,
+          type,
           repeat,
           startAt,
         });
@@ -52,6 +56,7 @@ export default function PaymentForm({ companyId, paymentToEdit, onClose, onSaved
           name,
           amount,
           interval,
+          type,
           repeat,
           startAt,
           companyId,
@@ -126,15 +131,29 @@ export default function PaymentForm({ companyId, paymentToEdit, onClose, onSaved
             </div>
           </div>
 
-          <div className="flex items-center gap-2 pt-2">
-            <input
-              type="checkbox"
-              id="repeat"
-              checked={repeat}
-              onChange={(e) => setRepeat(e.target.checked)}
-              className="rounded bg-slate-800 border-slate-700 text-blue-600 focus:ring-blue-500"
-            />
-            <label htmlFor="repeat" className="text-sm text-slate-300">Repeat Automatically</label>
+
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-medium text-slate-400 mb-1">Type</label>
+              <select
+                value={type}
+                onChange={(e) => setType(e.target.value)}
+                className="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-white text-sm outline-none focus:border-blue-500"
+              >
+                <option value="debit">Debit</option>
+                <option value="credit">Credit</option>
+              </select>
+            </div>
+            <div className="flex items-center gap-2 pt-2">
+              <input
+                type="checkbox"
+                id="repeat"
+                checked={repeat}
+                onChange={(e) => setRepeat(e.target.checked)}
+                className="rounded bg-slate-800 border-slate-700 text-blue-600 focus:ring-blue-500"
+              />
+              <label htmlFor="repeat" className="text-sm text-slate-300">Repeat Automatically</label>
+            </div>
           </div>
 
           <button

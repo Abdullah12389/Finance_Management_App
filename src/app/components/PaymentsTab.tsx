@@ -9,6 +9,7 @@ interface Payment {
   name: string;
   amount: number;
   interval: string;
+  type: string;
   repeat: boolean;
   startAt: string;
 }
@@ -75,7 +76,7 @@ export default function PaymentsTab({ companyId }: { companyId: string }) {
                 </p>
               </div>
               <div className="flex items-center gap-3">
-                <span className="text-emerald-400 font-bold">-${p.amount}</span>
+                <span className={`${p.type==="credit"?"text-emerald-400":"text-red-400"} font-bold`}>-${p.amount}</span>
                 <button
                   onClick={() => {
                     setSelectedPayment(p);

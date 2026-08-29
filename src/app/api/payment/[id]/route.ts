@@ -33,7 +33,7 @@ export async function PUT(request: NextRequest, context: Context) {
   try {
     const { id } = await context.params;
     const body = await request.json();
-    const { name, amount, interval, repeat, startAt } = body;
+    const { name, amount, interval, type, repeat, startAt } = body;
 
     const updatedPayment = await prisma.payment.update({
       where: { id },
@@ -41,6 +41,7 @@ export async function PUT(request: NextRequest, context: Context) {
         ...(name && { name }),
         ...(amount !== undefined && { amount }),
         ...(interval && { interval }),
+        ...(type && {type}),
         ...(repeat !== undefined && { repeat }),
         ...(startAt && { startAt: new Date(startAt) }),
       },

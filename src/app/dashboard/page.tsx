@@ -10,29 +10,45 @@ export default function DashboardPage() {
   const [balance, setBalance] = useState<number>(0);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    (async () => {
-      try {
-        const storedId = localStorage.getItem("companyId");
-        if (storedId) {
-          const { data } = await axios.post("/api/company", { data: { companyId: storedId } });
-          if (data.message === "Approved") {
-            setCompanyId(storedId);
-            // Fetch company balance details
+  const initializeDashboard = async () => {
+    try {
+      const storedId = localStorage.getItem("companyId");
+      
+      if (storedId) {
+        try {
+          // Attempt to validate existing token/ID
+          const { data: approvalData } = await axios.post("/api/company", { 
+            data: { companyId: storedId } 
+          });
+
+          if (approvalData.message === "Approved") {
             const companyRes = await axios.get(`/api/company?id=${storedId}`);
+            setCompanyId(storedId);
             setBalance(companyRes.data.balance || 0);
+            return;
           }
-        } else {
-          const { data } = await axios.get("/api/company");
-          localStorage.setItem("companyId", data.companyId);
-          setCompanyId(data.companyId);
+        } catch (validationErr) {
+          console.warn("Stored company ID is invalid or expired, generating a new one...", validationErr);
         }
-      } catch (err) {
-        console.error("Dashboard initialization error", err);
-      } finally {
-        setLoading(false);
       }
-    })();
+
+      // Fallback: Create a brand new company if none existed or validation failed
+      const { data: newCompanyData } = await axios.get("/api/company");
+      const newId = newCompanyData.companyId;
+      
+      localStorage.setItem("companyId", newId);
+      setCompanyId(newId);
+      setBalance(newCompanyData.balance || 0);
+
+    } catch (err) {
+      console.error("Critical dashboard initialization error:", err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    initializeDashboard();
   }, []);
 
   if (loading) {

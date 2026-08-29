@@ -39,6 +39,7 @@ export type PaymentMinAggregateOutputType = {
   name: string | null
   amount: number | null
   interval: string | null
+  type: string | null
   repeat: boolean | null
   startAt: Date | null
   companyId: string | null
@@ -51,6 +52,7 @@ export type PaymentMaxAggregateOutputType = {
   name: string | null
   amount: number | null
   interval: string | null
+  type: string | null
   repeat: boolean | null
   startAt: Date | null
   companyId: string | null
@@ -63,6 +65,7 @@ export type PaymentCountAggregateOutputType = {
   name: number
   amount: number
   interval: number
+  type: number
   repeat: number
   startAt: number
   companyId: number
@@ -85,6 +88,7 @@ export type PaymentMinAggregateInputType = {
   name?: true
   amount?: true
   interval?: true
+  type?: true
   repeat?: true
   startAt?: true
   companyId?: true
@@ -97,6 +101,7 @@ export type PaymentMaxAggregateInputType = {
   name?: true
   amount?: true
   interval?: true
+  type?: true
   repeat?: true
   startAt?: true
   companyId?: true
@@ -109,6 +114,7 @@ export type PaymentCountAggregateInputType = {
   name?: true
   amount?: true
   interval?: true
+  type?: true
   repeat?: true
   startAt?: true
   companyId?: true
@@ -208,6 +214,7 @@ export type PaymentGroupByOutputType = {
   name: string
   amount: number
   interval: string
+  type: string
   repeat: boolean
   startAt: Date
   companyId: string
@@ -243,6 +250,7 @@ export type PaymentWhereInput = {
   name?: Prisma.StringFilter<"Payment"> | string
   amount?: Prisma.FloatFilter<"Payment"> | number
   interval?: Prisma.StringFilter<"Payment"> | string
+  type?: Prisma.StringFilter<"Payment"> | string
   repeat?: Prisma.BoolFilter<"Payment"> | boolean
   startAt?: Prisma.DateTimeFilter<"Payment"> | Date | string
   companyId?: Prisma.StringFilter<"Payment"> | string
@@ -256,6 +264,7 @@ export type PaymentOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   interval?: Prisma.SortOrder
+  type?: Prisma.SortOrder
   repeat?: Prisma.SortOrder
   startAt?: Prisma.SortOrder
   companyId?: Prisma.SortOrder
@@ -272,6 +281,7 @@ export type PaymentWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"Payment"> | string
   amount?: Prisma.FloatFilter<"Payment"> | number
   interval?: Prisma.StringFilter<"Payment"> | string
+  type?: Prisma.StringFilter<"Payment"> | string
   repeat?: Prisma.BoolFilter<"Payment"> | boolean
   startAt?: Prisma.DateTimeFilter<"Payment"> | Date | string
   companyId?: Prisma.StringFilter<"Payment"> | string
@@ -285,6 +295,7 @@ export type PaymentOrderByWithAggregationInput = {
   name?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   interval?: Prisma.SortOrder
+  type?: Prisma.SortOrder
   repeat?: Prisma.SortOrder
   startAt?: Prisma.SortOrder
   companyId?: Prisma.SortOrder
@@ -305,6 +316,7 @@ export type PaymentScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"Payment"> | string
   amount?: Prisma.FloatWithAggregatesFilter<"Payment"> | number
   interval?: Prisma.StringWithAggregatesFilter<"Payment"> | string
+  type?: Prisma.StringWithAggregatesFilter<"Payment"> | string
   repeat?: Prisma.BoolWithAggregatesFilter<"Payment"> | boolean
   startAt?: Prisma.DateTimeWithAggregatesFilter<"Payment"> | Date | string
   companyId?: Prisma.StringWithAggregatesFilter<"Payment"> | string
@@ -317,6 +329,7 @@ export type PaymentCreateInput = {
   name: string
   amount: number
   interval: string
+  type: string
   repeat: boolean
   startAt: Date | string
   createdAt?: Date | string
@@ -329,6 +342,7 @@ export type PaymentUncheckedCreateInput = {
   name: string
   amount: number
   interval: string
+  type: string
   repeat: boolean
   startAt: Date | string
   companyId: string
@@ -341,6 +355,7 @@ export type PaymentUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.FloatFieldUpdateOperationsInput | number
   interval?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.StringFieldUpdateOperationsInput | string
   repeat?: Prisma.BoolFieldUpdateOperationsInput | boolean
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -353,6 +368,7 @@ export type PaymentUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.FloatFieldUpdateOperationsInput | number
   interval?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.StringFieldUpdateOperationsInput | string
   repeat?: Prisma.BoolFieldUpdateOperationsInput | boolean
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   companyId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -365,6 +381,7 @@ export type PaymentCreateManyInput = {
   name: string
   amount: number
   interval: string
+  type: string
   repeat: boolean
   startAt: Date | string
   companyId: string
@@ -377,6 +394,7 @@ export type PaymentUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.FloatFieldUpdateOperationsInput | number
   interval?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.StringFieldUpdateOperationsInput | string
   repeat?: Prisma.BoolFieldUpdateOperationsInput | boolean
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -388,6 +406,7 @@ export type PaymentUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.FloatFieldUpdateOperationsInput | number
   interval?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.StringFieldUpdateOperationsInput | string
   repeat?: Prisma.BoolFieldUpdateOperationsInput | boolean
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   companyId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -410,6 +429,7 @@ export type PaymentCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   interval?: Prisma.SortOrder
+  type?: Prisma.SortOrder
   repeat?: Prisma.SortOrder
   startAt?: Prisma.SortOrder
   companyId?: Prisma.SortOrder
@@ -426,6 +446,7 @@ export type PaymentMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   interval?: Prisma.SortOrder
+  type?: Prisma.SortOrder
   repeat?: Prisma.SortOrder
   startAt?: Prisma.SortOrder
   companyId?: Prisma.SortOrder
@@ -438,6 +459,7 @@ export type PaymentMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   interval?: Prisma.SortOrder
+  type?: Prisma.SortOrder
   repeat?: Prisma.SortOrder
   startAt?: Prisma.SortOrder
   companyId?: Prisma.SortOrder
@@ -500,6 +522,7 @@ export type PaymentCreateWithoutCompanyInput = {
   name: string
   amount: number
   interval: string
+  type: string
   repeat: boolean
   startAt: Date | string
   createdAt?: Date | string
@@ -511,6 +534,7 @@ export type PaymentUncheckedCreateWithoutCompanyInput = {
   name: string
   amount: number
   interval: string
+  type: string
   repeat: boolean
   startAt: Date | string
   createdAt?: Date | string
@@ -551,6 +575,7 @@ export type PaymentScalarWhereInput = {
   name?: Prisma.StringFilter<"Payment"> | string
   amount?: Prisma.FloatFilter<"Payment"> | number
   interval?: Prisma.StringFilter<"Payment"> | string
+  type?: Prisma.StringFilter<"Payment"> | string
   repeat?: Prisma.BoolFilter<"Payment"> | boolean
   startAt?: Prisma.DateTimeFilter<"Payment"> | Date | string
   companyId?: Prisma.StringFilter<"Payment"> | string
@@ -563,6 +588,7 @@ export type PaymentCreateManyCompanyInput = {
   name: string
   amount: number
   interval: string
+  type: string
   repeat: boolean
   startAt: Date | string
   createdAt?: Date | string
@@ -574,6 +600,7 @@ export type PaymentUpdateWithoutCompanyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.FloatFieldUpdateOperationsInput | number
   interval?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.StringFieldUpdateOperationsInput | string
   repeat?: Prisma.BoolFieldUpdateOperationsInput | boolean
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -585,6 +612,7 @@ export type PaymentUncheckedUpdateWithoutCompanyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.FloatFieldUpdateOperationsInput | number
   interval?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.StringFieldUpdateOperationsInput | string
   repeat?: Prisma.BoolFieldUpdateOperationsInput | boolean
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -596,6 +624,7 @@ export type PaymentUncheckedUpdateManyWithoutCompanyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.FloatFieldUpdateOperationsInput | number
   interval?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.StringFieldUpdateOperationsInput | string
   repeat?: Prisma.BoolFieldUpdateOperationsInput | boolean
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -609,6 +638,7 @@ export type PaymentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   name?: boolean
   amount?: boolean
   interval?: boolean
+  type?: boolean
   repeat?: boolean
   startAt?: boolean
   companyId?: boolean
@@ -622,6 +652,7 @@ export type PaymentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   name?: boolean
   amount?: boolean
   interval?: boolean
+  type?: boolean
   repeat?: boolean
   startAt?: boolean
   companyId?: boolean
@@ -635,6 +666,7 @@ export type PaymentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   name?: boolean
   amount?: boolean
   interval?: boolean
+  type?: boolean
   repeat?: boolean
   startAt?: boolean
   companyId?: boolean
@@ -648,6 +680,7 @@ export type PaymentSelectScalar = {
   name?: boolean
   amount?: boolean
   interval?: boolean
+  type?: boolean
   repeat?: boolean
   startAt?: boolean
   companyId?: boolean
@@ -655,7 +688,7 @@ export type PaymentSelectScalar = {
   updatedAt?: boolean
 }
 
-export type PaymentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "amount" | "interval" | "repeat" | "startAt" | "companyId" | "createdAt" | "updatedAt", ExtArgs["result"]["payment"]>
+export type PaymentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "amount" | "interval" | "type" | "repeat" | "startAt" | "companyId" | "createdAt" | "updatedAt", ExtArgs["result"]["payment"]>
 export type PaymentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
 }
@@ -676,6 +709,7 @@ export type $PaymentPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     name: string
     amount: number
     interval: string
+    type: string
     repeat: boolean
     startAt: Date
     companyId: string
@@ -1109,6 +1143,7 @@ export interface PaymentFieldRefs {
   readonly name: Prisma.FieldRef<"Payment", 'String'>
   readonly amount: Prisma.FieldRef<"Payment", 'Float'>
   readonly interval: Prisma.FieldRef<"Payment", 'String'>
+  readonly type: Prisma.FieldRef<"Payment", 'String'>
   readonly repeat: Prisma.FieldRef<"Payment", 'Boolean'>
   readonly startAt: Prisma.FieldRef<"Payment", 'DateTime'>
   readonly companyId: Prisma.FieldRef<"Payment", 'String'>

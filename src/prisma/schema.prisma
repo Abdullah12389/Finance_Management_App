@@ -30,6 +30,7 @@ model Payment {
   name      String
   amount    Float
   interval  String
+  type      String
   repeat    Boolean
   startAt   DateTime
   companyId String
